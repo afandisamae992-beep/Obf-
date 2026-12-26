@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<title>LuaU Obfuscator - WeAreDevs</title>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+		<meta name="keywords" content="wearedevs, obfuscator, lua obfuscator, obfuscation" />
+        <meta name="description" content="Protect your Lua script with obfuscation, making it harder to read and reverse-engineer." />
+		<!-- Open Graph Metadata -->
+		<meta property="og:image" content="https://wearedevs.net/images/logo.png">
+		<meta property="og:image:width" content="150">
+		<meta property="og:image:height" content="150">
+		<meta property="og:title" content="LuaU Obfuscator - WeAreDevs">
+		<meta property="og:description" content="Protect your Lua script with obfuscation, making it harder to read and reverse-engineer.">
+		<meta property="og:url" content="https://wearedevs.net/obfuscator">
+		<meta property="og:type" content="website">
+		
+		<link rel="shortcut icon" href="favicon.ico" />
+<meta name="theme-color" content="#08080b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap" rel="stylesheet">
+<link href="css/main.css" rel="stylesheet" type="text/css">
+<link href="css/themes/night.css" rel="stylesheet" type="text/css">
+<link href="css/themes/christmas.css" rel="stylesheet" type="text/css">
+<link href="css/navheader.css" rel="stylesheet" type="text/css">
+<link href="css/roles.css" rel="stylesheet" type="text/css">
+<link rel="manifest" href="manifest.json" />
+<link rel="canonical" href="https://wearedevs.net/obfuscator" /> 
+
+<script type="text/javascript" src="js/timestamp.js"></script>
+<script type="text/javascript" src="js/utils.js"></script>
+<script type="text/javascript" src="js/oembed.js"></script>
+<script type="text/javascript" src="js/obfuscator.js"></script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-46VWDGRLXJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-46VWDGRLXJ');
+</script>
+
+		<link href="css/obfuscator.css" rel="stylesheet" type="text/css">
+
+		 <!-- CodeMirror CSS -->
+		 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.css">
+		 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/monokai.min.css">	 
+		 <style>
+			 .CodeMirror {
+				 height: 400px;
+				 border: 1px solid var(--color-border-strong);
+			 }
+		 </style>
+
+		 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9142841210062390"crossorigin="anonymous"></script>
+	</head>
+	<body class="container">
+		<header id="navigationbar">
+    <div class="nav-inner">
+        <a id="foologo" href="library" title="WeAreDevs"><span id="navlogo"></span>WeAreDevs</a>
+        <nav class="navItems" aria-label="Main">
+            <ul class="nav-links">
+                <li class='navItem'><a href="library" title="Featured releases page">Exploits</a></li>
+                <li class='navItem navHeader_dropmenu nav-group'>
+                    <a href="scripts" title="Featured scripts page">Scripts</a>
+                    <button class="dropmenu-title dropmenu-caret" type="button" aria-label="Scripts menu"><span class="i i-chevron-down"></span></button>
+                    <div class="menu round shadow1">
+                        <a href='scripts'><span class="i i-search"></span>Search</a>
+                        <a href='scripts/upload'><span class="i i-upload"></span>Upload</a>
+                        <a href="forum/t/37448"><span class="i i-code"></span>API</a>
+                    </div>
+                </li>
+                <li class='navItem'><a href="obfuscator" title="Protect your LuaU scripts" aria-current="page">Lua Obfuscator</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a class="icon-btn" title="Alternative contact with the community" href="https://wearedevs.net/discord" aria-label="Discord"><span class="i i-discord"></span></a>
+                <a class="icon-btn" title="Visual demonstration of our exploits" href="https://www.youtube.com/@WeAreDevsExploits" aria-label="YouTube"><span class="i i-youtube"></span></a>
+                <span class="nav-divider"></span>
+                <a class="btn btn-ghost btn-sm" href="login">Log in</a>
+                <a class="btn btn-primary btn-sm" href="register">Sign up</a>
+            </div>
+        </nav>
+        <button class="menu-toggle " type="button" aria-label="Toggle navigation" aria-expanded="false"><span class="i i-menu"></span></button>
+    </div>
+		</header>
+
+		<div class="wrapper">
+			<div class="ad">
+				<div class="ad-slot ad-slot--responsive">
+					<ins class="adsbygoogle"
+					style="display:block"
+					data-ad-client="ca-pub-9142841210062390"
+					data-ad-slot="8260216639"
+					data-ad-format="auto"
+					data-full-width-responsive="true"></ins>
+					<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+				</div>
+			</div>
+			<main>
+				<section class="tool-hero">
+					<span class="eyebrow"><span class="i i-shield"></span>Free Lua tool</span>
+					<h1>LuaU Obfuscator</h1>
+					<p>Built to protect Roblox Lua scripts</p>
+				</section>
+				<section class="tool-card round">
+					<div class="tool-label"><span class="i i-code"></span>Your script</div>
+					<textarea id="lua-editor"></textarea>
+					<textarea id="lua-output"></textarea>
+					<p class="status"></p>
+					<div class="tool-label"><span class="i i-sliders"></span>Preset</div>
+					<select id="obf-level" aria-label="Obfuscation preset">
+						<option value="balanced">Balanced (String Pool + Local Mangle)</option>
+						<option value="heavy" selected>Heavy (RC4 Pool + Number Fold + Guard)</option>
+						<option value="vm-stub">VM-Stub (RC4 Encrypted Chunk Loader)</option>
+					</select>
+					<button class="btn-obfuscate round button">Obfuscate</button>
+					<div class="verticalCenter btns-output">
+						<button class="btn-copy round button" onclick="copyScript()">Copy</button>
+						<button class="btn-downloadscript round button" onclick="downloadScript()">Download</button>
+						<button class="btn-newscript round button" onclick="newScript()">New Script</button>
+					</div>
+				</section>
+				<section class="info-section">
+					<h2>What is an obfuscator?</h2>
+					<p>This tool allows you to obfuscate your code, making it harder for others to read and reverse-engineer. By transforming your source code into a more complex and unreadable format, you can help protect your intellectual property while maintaining functionality. Perfect for developers looking to add an extra layer of security to their scripts.</p>
+					<img src="images/obfuscator/obfuscation-demo.webp" alt="Lua code before and after obfuscation" loading="lazy"/>
+				</section>
+			</main>
+		</div>
+
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/lua/lua.min.js"></script>
+		<script>
+			const editor = CodeMirror.fromTextArea(document.getElementById("lua-editor"), {
+				mode: "lua",
+				theme: "monokai",
+				lineNumbers: true,
+				indentUnit: 4,
+				tabSize: 4,
+				lineWrapping: true
+			});
+			editor.setSize(null, "275px");
+
+			const output = CodeMirror.fromTextArea(document.getElementById("lua-output"), {
+				mode: "lua",
+				theme: "monokai",
+				lineNumbers: true,
+				indentUnit: 4,
+				tabSize: 4,
+				lineWrapping: true
+			});
+			output.getWrapperElement().style.display = "none";
+
+			const button = document.querySelector(".btn-obfuscate");
+
+			button.addEventListener("click", () => {
+				const text = editor.getValue();
+				if (text.length < 1) return showStatus("Please enter some text to obfuscate", { color: "var(--red)" });
+				button.style.display = "none";
+				showStatus("Obfuscating your script, please wait...");
+
+				const level = document.getElementById("obf-level")?.value || "heavy";
+				const runLocal = () => {
+					if (!window.LunyxObfuscator) throw "Local obfuscator engine unavailable";
+					return { obfuscated: window.LunyxObfuscator.obfuscateLua(text, { level }) };
+				};
+
+				fetch("/api/obfuscate", {
+					method: "POST",
+					headers: { "Content-Type": "application/json" },
+					body: JSON.stringify({ script: text, level })
+				})
+				.then(async res => res.ok ? res.json() : runLocal())
+				.catch(() => runLocal())
+				.then(data => {
+					if (data?.reason) throw data.reason;
+					output.getWrapperElement().style.display = "block";
+					output.setValue(data.obfuscated);
+					showStatus("Obfuscation complete! You can now copy or download your script", { color: "var(--green)" });
+					button.style.display = "none";
+					document.querySelector(".btns-output").style.display = "flex";
+				})
+				.catch(e => {
+					showStatus(typeof e === "string" ? e : "An error occurred while obfuscating your script. Please try again later", { color: "var(--red)" });
+					button.style.display = "block";
+				});
+			});
+
+			function copyScript() {
+				const script = output.getValue();
+				navigator.clipboard.writeText(script).then(() => {
+					showStatus("Script copied to clipboard!", { autoclear: true });
+				});
+			}
+
+			function downloadScript() {
+				const script = output.getValue();
+				if (!script || script.length === 0) return alert("No script to download!");
+				const blob = new Blob([script], { type: "text/plain;charset=utf-8" });
+				const url = URL.createObjectURL(blob);
+				const a = document.createElement("a");
+				a.href = url;
+				a.download = `obfuscated_script-${Date.now()}.lua`;
+				document.body.appendChild(a);
+				a.click();
+				document.body.removeChild(a);
+				URL.revokeObjectURL(url);
+			}
+
+			function newScript() {
+				editor.setValue("");
+				output.setValue("");
+				showStatus("");
+				document.querySelector(".btns-output").style.display = "none";
+				button.style.display = "block";
+				output.getWrapperElement().style.display = "none";
+			}
+
+			let statusTimeout;
+			function showStatus(message, options) {
+				if (statusTimeout) clearTimeout(statusTimeout);
+				const statusElement = document.querySelector(".status");
+				statusElement.textContent = message;
+				statusElement.style.opacity = 1;
+				if (options?.autoclear) {
+					statusTimeout = setTimeout(() => {
+						statusElement.textContent = "";
+						statusElement.style.opacity = 0;
+					}, 5000);
+				}
+				statusElement.style.color = options?.color ? options.color : "inherit";
+			}
+		</script>
+	</body>
+</html>
